@@ -8,12 +8,6 @@
         "label": "Do you want to make this service admin only?",
         "initialValue": false,
         "type": "checkbox"
-      },
-      { 
-        "name": "useSocketProxy",
-        "label": "Do you want to use a socket-proxy for increased security? (i.e., create socket-proxy container insead of exposing docker.sock)",
-        "initialValue": true,
-        "type": "checkbox"
       }
     ]
   },
