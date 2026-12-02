@@ -1,0 +1,105 @@
+{
+  "minVersion": "0.18.4",
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "ownerEmail",
+        "label": "Email for the first account. You sign in with it, and it is the support address your install shows.",
+        "initialValue": "admin@example.com",
+        "type": "email"
+      }
+    ],
+    "post-install": [
+      {
+        "type": "warning",
+        "label": "Sign in as {Context.ownerEmail}. The password is generated once and printed in the log of the {ServiceName}-account container. Save it and change it after you sign in."
+      },
+      {
+        "type": "info",
+        "label": "To upgrade, change the image tag on all three containers, start {ServiceName}-migrate once, then restart {ServiceName}."
+      }
+    ]
+  },
+  "services": {
+    "{ServiceName}-migrate": {
+      "image": "ghcr.io/feasible-analytics/feasible:0.0.79",
+      "container_name": "{ServiceName}-migrate",
+      "restart": "no",
+      "command": "db migrate",
+      "environment": [
+        "FEASIBLE_APP_BASE_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "FEASIBLE_INGEST_SALT={Passwords.0}{Passwords.1}",
+        "FEASIBLE_OPERATOR_EMAIL={Context.ownerEmail}"
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Feasible/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "volumes": [
+        { "source": "{ServiceName}-data", "target": "/data", "type": "volume" }
+      ]
+    },
+    "{ServiceName}-account": {
+      "image": "ghcr.io/feasible-analytics/feasible:0.0.79",
+      "container_name": "{ServiceName}-account",
+      "restart": "no",
+      "command": "account create --email {Context.ownerEmail} --name Owner",
+      "environment": [
+        "FEASIBLE_APP_BASE_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "FEASIBLE_INGEST_SALT={Passwords.0}{Passwords.1}",
+        "FEASIBLE_OPERATOR_EMAIL={Context.ownerEmail}"
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Feasible/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "volumes": [
+        { "source": "{ServiceName}-data", "target": "/data", "type": "volume" }
+      ],
+      "depends_on": {
+        "{ServiceName}-migrate": { "condition": "service_completed_successfully" }
+      }
+    },
+    "{ServiceName}": {
+      "image": "ghcr.io/feasible-analytics/feasible:0.0.79",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "environment": [
+        "FEASIBLE_APP_BASE_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "FEASIBLE_INGEST_SALT={Passwords.0}{Passwords.1}",
+        "FEASIBLE_INGEST_TRUSTED_PROXIES=172.16.0.0/12,10.0.0.0/8,192.168.0.0/16",
+        "FEASIBLE_OPERATOR_EMAIL={Context.ownerEmail}"
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Feasible/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "volumes": [
+        { "source": "{ServiceName}-data", "target": "/data", "type": "volume" }
+      ],
+      "depends_on": {
+        "{ServiceName}-migrate": { "condition": "service_completed_successfully" }
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:19301",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "ThrottlePerMinute": 12000
+        }
+      ]
+    }
+  }
+}

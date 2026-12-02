@@ -1,0 +1,9 @@
+{
+  "name": "Feasible",
+  "description": "Self-hosted web analytics with no cookies, in one Go binary with SQLite",
+  "longDescription": "<p>Feasible is web analytics you run yourself. It is one Go binary with a SQLite database per account, so there is no database server to add.</p><p>It sets no cookies and never writes visitor IP addresses to disk. The dashboard shows visitors, sources, pages, countries and devices, with realtime, goals and funnels.</p><p>It needs a public hostname, because the websites you measure load the tracking script from it.</p>",
+  "tags": ["analytics", "web-analytics", "privacy", "self-hosted", "sqlite"],
+  "repository": "https://github.com/Feasible-Analytics/app.feasible.lol",
+  "image": "https://ghcr.io/feasible-analytics/feasible",
+  "supported_architectures": ["amd64", "arm64"]
+}
