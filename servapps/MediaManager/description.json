@@ -1,0 +1,23 @@
+{
+  "name": "Media Manager",
+  "description": "Finds the movies and TV shows you ask for on Usenet and adds them to Plex. AltMount comes included; Plex can be installed too.",
+  "longDescription": "<p><strong>Media Manager</strong> finds the movies and TV shows you ask for, picks a good release on your Usenet indexers, streams it through AltMount (no waiting for downloads) and adds it to Plex. A title only counts as done when Plex shows it. Requests can come from the website or from Seerr.</p><p><strong>Installing</strong> is just pressing Next: the defaults work. AltMount is installed with it, and Plex too if you tick <em>Also install Plex</em>. One address is created for the website, behind your Cosmos login.</p><p><strong>What you need</strong></p><ul><li>A Usenet news-server account and at least one Newznab indexer.</li><li>Plex, or tick <em>Also install Plex</em>.</li></ul><p><strong>Getting started</strong>: open the website and follow <em>Kom i gang</em>. Sign in with Plex (title search then works through Plex; a TMDB token is optional), type your news-server login, add an indexer and press <em>Brug anbefalet opsætning</em>, which sets up the library folders and a quality profile. Logins are stored encrypted. The website is in Danish.</p><p><strong>License:</strong> GNU AGPL v3.0 only (<code>AGPL-3.0-only</code>). Source: <a href=\"https://github.com/Media-manager52/Media-manager\">github.com/Media-manager52/Media-manager</a>. Third-party notices are included with the project.</p>",
+  "tags": [
+    "media",
+    "movies",
+    "tv",
+    "usenet",
+    "plex",
+    "altmount",
+    "seerr",
+    "newznab",
+    "automation",
+    "danish",
+    "media manager"
+  ],
+  "repository": "https://github.com/Media-manager52/Media-manager",
+  "image": "ghcr.io/media-manager52/media-manager-api:main",
+  "supported_architectures": [
+    "amd64"
+  ]
+}
