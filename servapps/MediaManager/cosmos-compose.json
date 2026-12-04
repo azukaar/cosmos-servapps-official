@@ -26,12 +26,6 @@
         "initialValue": "{DefaultDataPath}/media-manager"
       },
       {
-        "name": "tmdbToken",
-        "label": "TMDB read access token (optional, can be added later; needed to search for titles unless you use Seerr)",
-        "type": "password",
-        "initialValue": ""
-      },
-      {
         "name": "advancedInfo",
         "type": "info",
         "label": "Advanced: leave these as they are unless you know you need to change them."
@@ -129,7 +123,6 @@
         "WEB_ROOT=/usr/share/media-manager/web",
         {if Context.bundleAltmount}"BUNDLED_ALTMOUNT_URL=http://{ServiceName}-altmount:8080",{/if}
         "LISTEN_ADDR=0.0.0.0:8080",
-        "TMDB_ACCESS_TOKEN={Context.tmdbToken}",
         "SERVARR_API_KEY={Passwords.3}",
         "SECRET_ENCRYPTION_KEY_FILE=/var/lib/media-manager/state/secret-encryption.key",
         "BACKUP_ENCRYPTION_KEY_FILE=/var/lib/media-manager/state/backup-encryption.key",
