@@ -20,6 +20,12 @@
         "initialValue": ""
       },
       {
+        "name": "stremioAddon",
+        "label": "Stremio and Nuvio addon (watch your library and Usenet releases in Stremio and Nuvio; gets its own address without login, guarded by a secret link)",
+        "type": "checkbox",
+        "initialValue": true
+      },
+      {
         "name": "dataPath",
         "label": "Folder for movies, TV shows and backups (created for you)",
         "type": "path",
@@ -67,6 +73,11 @@
         "name": "setup",
         "label": "Media Manager is installed. Open it from the Cosmos home page; the \"Kom i gang\" page shows the few steps left: sign in with Plex, type your news-server login, add an indexer and press \"Brug anbefalet opsætning\". Then add your first title."
       },
+      {if Context.stremioAddon}{
+        "type": "info",
+        "name": "stremio",
+        "label": "Stremio and Nuvio: the install link is on the website under Indstillinger → Stremio og Nuvio. Treat it like a password."
+      },{/if}
       {if Context.bundlePlex}{
         "type": "info",
         "name": "plex",
@@ -121,6 +132,10 @@
         "OWNER_TOKEN={Passwords.1}{Passwords.2}",
         "AUTO_MIGRATE=true",
         "WEB_ROOT=/usr/share/media-manager/web",
+        {if Context.stremioAddon}"STREMIO_ENABLED=true",
+        "STREMIO_PUBLIC_BASE_URL=https://stremio-{ServiceName}.{RootHostname}",
+        "STREMIO_USENET_ENABLED=true",
+        "STREMIO_PLAYBACK_READY_FIRST=true",{/if}
         {if Context.bundleAltmount}"BUNDLED_ALTMOUNT_URL=http://{ServiceName}-altmount:8080",{/if}
         "LISTEN_ADDR=0.0.0.0:8080",
         "SERVARR_API_KEY={Passwords.3}",
@@ -176,6 +191,11 @@
           "source": "{ServiceName}-api-state",
           "target": "/var/lib/media-manager/state",
           "type": "volume"
+        },
+        {
+          "source": "{ServiceName}-stremio",
+          "target": "/var/lib/media-manager/stremio",
+          "type": "volume"
         }
       ],
       "networks": {
@@ -212,7 +232,25 @@
           "ExtraHeaders": {
             "Authorization": "Bearer {Passwords.1}{Passwords.2}"
           }
-        }
+        }{if Context.stremioAddon},
+        {
+          "name": "{ServiceName}-stremio",
+          "hostPrefix": "stremio-",
+          "description": "The Stremio and Nuvio addon. Leave the address as it is, or pick your own. Its install link is on the website under Indstillinger → Stremio og Nuvio.",
+          "useHost": true,
+          "host": "stremio-{ServiceName}.{RootHostname}",
+          "target": "http://{ServiceName}:7000",
+          "mode": "SERVAPP",
+          "Timeout": 0,
+          "ThrottlePerMinute": 0,
+          "BlockCommonBots": false,
+          "SmartShield": {
+            "Enabled": false
+          },
+          "AuthEnabled": false,
+          "AdminOnly": false,
+          "DisableHeaderHardening": true
+        }{/if}
       ]
     },
     {if Context.bundleAltmount}"{ServiceName}-altmount": {
@@ -367,7 +405,8 @@
   },
   "volumes": {
     "{ServiceName}-postgres-data": {},
-    "{ServiceName}-api-state": {}{if Context.bundleAltmount},
+    "{ServiceName}-api-state": {},
+    "{ServiceName}-stremio": {}{if Context.bundleAltmount},
     "{ServiceName}-altmount-config": {}{/if}{if Context.bundlePlex},
     "{ServiceName}-plex-config": {}{/if}
   },
