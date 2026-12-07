@@ -52,9 +52,8 @@
       "image": "ghcr.io/browserbox/browserbox:21.0.3",
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
-      "shm_size": "1gb",
       "cap_add": ["SYS_NICE"],
-      "stop_grace_period": "300s",
+      "stop_grace_period": 300,
       "labels": {
         "cosmos-force-network-secured": "true",
         "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/BrowserBox/icon.png"
@@ -63,11 +62,11 @@
         "LICENSE_KEY={Context.licenseKey}",
         "BBX_TEST_AGREEMENT={Context.acceptAgreement}",
         "PORT=8080",
-        "BBX_SERVICE_HOSTS={\"main\":\"{Context.hostMain}\",\"audio\":\"{Context.hostAudio}\",\"docs\":\"{Context.hostDocs}\",\"devtools\":\"{Context.hostDevtools}\"}",
-        "LOGIN_TOKEN={Passwords.0}"
+        "BBX_SERVICE_HOSTS={\"main\":\"{Context.hostMain}\",\"audio\":\"{Context.hostAudio}\",\"docs\":\"{Context.hostDocs}\",\"devtools\":\"{Context.hostDevtools}\"}"
       ],
       "volumes": [
-        { "source": "{ServiceName}-home", "target": "/home/bbuser", "type": "volume" }
+        { "source": "{ServiceName}-home", "target": "/home/bbuser", "type": "volume" },
+        { "target": "/dev/shm", "type": "tmpfs", "TmpfsOptions": { "SizeBytes": 1073741824 } }
       ],
       "routes": [
         {
