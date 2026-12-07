@@ -1,0 +1,145 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "adminInfo",
+        "label": "On its first start Fontego creates the admin below and writes a link to choose their password in the container's log. The link works once, for an hour; restart the container for a new one.",
+        "type": "info"
+      },
+      {
+        "name": "adminEmail",
+        "label": "First admin's email (required)",
+        "initialValue": "",
+        "type": "email"
+      },
+      {
+        "name": "workspace",
+        "label": "Id of a first workspace (optional, e.g. notes)",
+        "initialValue": "",
+        "type": "text"
+      },
+      {
+        "name": "demo",
+        "label": "Fill that workspace with the sample one (made-up files, to try Fontego)",
+        "initialValue": false,
+        "type": "checkbox"
+      },
+      {
+        "name": "mailInfo",
+        "label": "Mail is optional. Without it, invitations wait in Admin for an admin to pass them on, and it can be set up later in Admin, Settings, Mail. With it, the admin's link is also sent by email.",
+        "type": "info"
+      },
+      {
+        "name": "smtpHost",
+        "label": "SMTP server (optional)",
+        "initialValue": "",
+        "type": "text"
+      },
+      {
+        "name": "smtpPort",
+        "label": "SMTP port",
+        "initialValue": "587",
+        "type": "text"
+      },
+      {
+        "name": "smtpUser",
+        "label": "SMTP user (optional)",
+        "initialValue": "",
+        "type": "text"
+      },
+      {
+        "name": "smtpPassword",
+        "label": "SMTP password (optional)",
+        "initialValue": "",
+        "type": "password"
+      },
+      {
+        "name": "smtpFrom",
+        "label": "Mail sender (optional, e.g. Fontego <fontego@example.org>)",
+        "initialValue": "",
+        "type": "text"
+      }
+    ],
+    "post-install": [
+      {
+        "type": "warning",
+        "name": "adminLink",
+        "label": "One step left: open the log of the {ServiceName} container (ServApps, {ServiceName}, Logs) and open the last link it printed, which ends in /#/link/..., to choose the admin's password. It works once, for an hour; restart the container for a new one."
+      },
+      {
+        "type": "info",
+        "name": "cli",
+        "label": "Fontego is at {RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}. On each computer, install the CLI (npm i -g fontego) and sign in with: fontego login {RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}. Guides at docs.fontego.ai."
+      }
+    ]
+  },
+  "minVersion": "0.22.23",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/fontego-ai/fontego-server:0.3.0",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "environment": [
+        "FONTEGO_PUBLIC_URL={RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "FONTEGO_INIT_ADMIN={Context.adminEmail}"
+        {if Context.workspace}
+        , "FONTEGO_INIT_WORKSPACE={Context.workspace}"
+        {if Context.demo}
+        , "FONTEGO_INIT_WORKSPACE_TEMPLATE=demo"
+        {/if}
+        {/if}
+        {if Context.smtpHost}
+        , "FONTEGO_SMTP_HOST={Context.smtpHost}"
+        , "FONTEGO_SMTP_PORT={Context.smtpPort}"
+        {if Context.smtpUser}
+        , "FONTEGO_SMTP_USER={Context.smtpUser}"
+        {/if}
+        {if Context.smtpPassword}
+        , "FONTEGO_SMTP_PASSWORD={Context.smtpPassword}"
+        {/if}
+        {if Context.smtpFrom}
+        , "FONTEGO_SMTP_FROM={Context.smtpFrom}"
+        {/if}
+        {/if}
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Fontego/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/data",
+          "type": "volume"
+        }
+      ],
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "mem_limit": "1g",
+      "cpus": 1,
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Fontego's web app, API and MCP. Leave Cosmos authentication off: the CLI, agents and MCP clients sign in to Fontego itself.",
+          "useHost": true,
+          "target": "http://{ServiceName}:8740",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "ThrottlePerMinute": 12000,
+          "SmartShield": {
+            "Enabled": true
+          },
+          "DisableHeaderHardening": true
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "{ServiceName}-data": {}
+  }
+}
