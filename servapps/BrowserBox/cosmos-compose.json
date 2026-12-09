@@ -49,7 +49,7 @@
   "minVersion": "0.17.0",
   "services": {
     "{ServiceName}": {
-      "image": "ghcr.io/browserbox/browserbox:21.0.3",
+      "image": "ghcr.io/browserbox/browserbox:21.1.1",
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
       "cap_add": ["SYS_NICE"],
