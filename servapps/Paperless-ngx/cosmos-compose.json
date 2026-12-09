@@ -113,7 +113,7 @@
         "PAPERLESS_SECRET_KEY={Passwords.3}{Passwords.2}{Passwords.1}",
         "PAPERLESS_REDIS=redis://{ServiceName}-broker:6379",
         "PAPERLESS_DBHOST={ServiceName}-db",
-        "PAPERLESS_DBPASS={Passwords.1}",
+        "PAPERLESS_DBPASS={Passwords.0}",
         "PAPERLESS_TIKA_ENABLED=1",
         "PAPERLESS_TIKA_GOTENBERG_ENDPOINT=http://{ServiceName}-gotenberg:3000",
         "PAPERLESS_TIKA_ENDPOINT=http://{ServiceName}-tika:9998",
