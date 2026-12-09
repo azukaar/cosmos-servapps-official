@@ -1,9 +1,20 @@
 {
   "name": "CashPilot",
-  "longDescription": "<p>CashPilot is a self-hosted dashboard for monitoring and managing bandwidth-sharing applications like EarnApp, Honeygain, IPRoyal, Peer2Profit, and more.</p><p>It provides a unified interface to track earnings, container status, and performance across all your bandwidth-sharing services. CashPilot supports 10+ applications and aggregates earnings data in a single view.</p><p>The architecture consists of a web UI container and a worker container that communicates with the Docker daemon to monitor your bandwidth-sharing containers. No database required — just deploy and start tracking.</p>",
-  "description": "Self-hosted dashboard for monitoring and managing bandwidth-sharing applications. Track earnings, container status, and performance across EarnApp, Honeygain, IPRoyal, Peer2Profit, and 6+ more services in a single interface.",
-  "tags": ["monitoring", "dashboard", "bandwidth", "passive income", "docker", "self-hosted"],
+  "longDescription": "<p>CashPilotClub is a self-hosted dashboard for the software that earns from your spare bandwidth, compute and disk: bandwidth sharing, DePIN nodes, crypto mining, GPU compute and storage. Its worker starts the 30 earners that run in Docker, and it keeps every balance as history, per box and per service. New installs fence every earner off your LAN and the host.</p><p>This install has four containers. The dashboard keeps its database and encryption key in its own volume. The worker never holds the Docker socket: a sockguard socket proxy holds it and refuses every call the worker does not need, such as privileged containers and host folders you did not list. One container, <code>-migrate</code>, runs once at each install and then shows as Exited. It labels containers from older installs so that the proxy lets the worker manage them, and then writes the proxy's policy from the worker image. The proxy can restart a few times in its first minute while that runs. If it keeps restarting, read the logs of <code>-migrate</code> and of the proxy.</p><p>Use only letters, digits and hyphens in the app name, and run one CashPilotClub per Docker host. To update, install a newer version of this listing under the same name. Before you uninstall, remove your earners in the dashboard, because the worker created them outside this stack.</p><p>Upgrading from the listing before 3.6.0: that version kept the dashboard's data in an anonymous volume, and the new install starts with an empty one. To keep your data, copy the <code>/data</code> volume of the old dashboard container into a volume named <code>&lt;app name&gt;-data</code> before you install. If <code>-migrate</code> exits with an error, the proxy stays down. Start <code>-migrate</code> again: it continues where it stopped.</p>",
+  "description": "Self-hosted dashboard for the software that earns from your spare bandwidth, compute and disk. It starts earners in Docker, fences them off your LAN and keeps every balance as history.",
+  "tags": [
+    "dashboard",
+    "passive income",
+    "bandwidth",
+    "depin",
+    "mining",
+    "docker",
+    "self-hosted"
+  ],
   "repository": "https://github.com/GeiserX/CashPilot",
   "image": "https://hub.docker.com/r/drumsergio/cashpilot",
-  "supported_architectures": ["amd64", "arm64"]
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ]
 }
