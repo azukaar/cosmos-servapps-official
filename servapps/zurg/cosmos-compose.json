@@ -9,14 +9,14 @@
       },
       {
         "name": "info",
-        "label": "Cosmos's login protects zurg's dashboard and its WebDAV folder (/dav/). For WebDAV clients outside Cosmos, set a username and password on zurg's Config page.",
+        "label": "Cosmos's login protects zurg's dashboard and its WebDAV folder (/dav/). Apps on this server, such as Plex or rclone containers on the same Cosmos network, reach zurg directly at http://{ServiceName}:9999/dav/.",
         "type": "info"
       }
     ],
     "post-install": [
       {
         "type": "success",
-        "label": "zurg loads your library in the first minute or two. The token is written to zurg's config.yml on the first start; change it, and the rest of zurg's settings, on the dashboard's Config page."
+        "label": "zurg loads your library in the first minute or two. The token is written to zurg's config.yml on the first start; later changes go on the dashboard's Config page. zurg only starts serving once Real-Debrid accepts the token, so after a mistyped token, uninstall zurg with its volume and install it again."
       }
     ]
   },
