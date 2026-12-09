@@ -1,23 +1,48 @@
 {
-  "cosmos-installer": {},
-
-  "minVersion": "0.13.0",
-  
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "proxyBindMounts",
+        "label": "Host folders that services may bind, such as Storj's identity and data folders. Separate them with commas and no spaces, for example /mnt/storj/identity,/mnt/storj/data. Write each as an exact absolute path with no trailing slash. Leave empty to allow none.",
+        "initialValue": "",
+        "type": "text"
+      },
+      {
+        "name": "upgradeNote",
+        "type": "warning",
+        "label": "Upgrading from the CashPilot listing before 3.6.0? That version kept the dashboard's data in an anonymous volume. To keep your data, copy the /data volume of the old {ServiceName} container into a volume named {ServiceName}-data before you install."
+      }
+    ]
+  },
+  "minVersion": "0.22.11",
   "services": {
     "{ServiceName}": {
-      "image": "drumsergio/cashpilot:latest",
+      "image": "drumsergio/cashpilot:3.6.0@sha256:cbc3ca2fbc0213a6d69d7ea113250274041d380165921b554284282833821e28",
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
+      "stop_grace_period": 10,
+      "network_mode": "{ServiceName}-owned",
       "environment": [
-        "TZ=auto",
-        "SUPPORTED_APPS=earnapp,honeygain,iproyal,peer2profit,repocket,traffmonetizer,proxyrack,packetstream,grass,nodepay",
-        "LOG_LEVEL=info",
-        "WORKER_URL=http://{ServiceName}-worker:8081"
+        "TZ=auto"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/data",
+          "type": "volume"
+        },
+        {
+          "source": "{ServiceName}-fleet",
+          "target": "/fleet",
+          "type": "volume",
+          "existing": true
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
       ],
       "labels": {
-        "cosmos-persistent-env": "SUPPORTED_APPS, LOG_LEVEL, WORKER_URL",
         "cosmos-force-network-secured": "true",
-        "cosmos-auto-update": "true",
         "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/CashPilot/icon.png",
         "cosmos-stack": "{ServiceName}",
         "cosmos-stack-main": "{ServiceName}"
@@ -38,23 +63,191 @@
         }
       ]
     },
-    "{ServiceName}-worker": {
-      "image": "drumsergio/cashpilot-worker:latest",
-      "container_name": "{ServiceName}-worker",
-      "restart": "unless-stopped",
-      "environment": [
-        "TZ=auto"
-      ],
+    "{ServiceName}-migrate": {
+      "image": "drumsergio/cashpilot-worker:3.6.0@sha256:230b853819a52c5260f7e596ed895fc34f885ec1c0f9ea099a840cee4d965747",
+      "container_name": "{ServiceName}-migrate",
+      "restart": "no",
+      "user": "0:0",
+      "entrypoint": "python",
+      "network_mode": "none",
       "volumes": [
         {
           "source": "/var/run/docker.sock",
           "target": "/var/run/docker.sock",
           "type": "bind"
+        },
+        {
+          "source": "{ServiceName}-migrate-state",
+          "target": "/state",
+          "type": "volume"
+        },
+        {
+          "source": "{ServiceName}-socket-policy",
+          "target": "/config",
+          "type": "volume"
+        },
+        {
+          "source": "{ServiceName}-migrate-data",
+          "target": "/data",
+          "type": "volume"
         }
+      ],
+      "healthcheck": {
+        "test": [
+          "NONE"
+        ]
+      },
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
       ],
       "labels": {
         "cosmos-stack": "{ServiceName}",
         "cosmos-stack-main": "{ServiceName}"
+      },
+      "command": "-c m=__import__('app.owner_migrate',fromlist=['main']);r=m.main();(r==0)or(__import__('sys').exit(r));p=__import__('app.socket_policy',fromlist=['policy']);o=__import__('os');d=p.digest();e=o.environ['CASHPILOT_PROXY_POLICY'];(d==e)or(__import__('sys').exit('policy-'+d+'-from-the-worker-image-differs-from-CASHPILOT_PROXY_POLICY='+e));t='/config/.tmp';f=open(t,'w');f.write(p.policy());f.flush();o.fsync(f.fileno());f.close();o.chmod(t,0o644);o.replace(t,'/config/sockguard-'+d+'.yaml');print('policy',d)",
+      "environment": [
+        "CASHPILOT_PROXY_POLICY=bf36af85a1e0f393"
+      ]
+    },
+    "{ServiceName}-socket-proxy": {
+      "image": "codeswhat/sockguard:3.0.0@sha256:5c30287664fe38b127bf244bee21fe86dc70d8f4beb7c21690627daef3b5ed7a",
+      "container_name": "{ServiceName}-socket-proxy",
+      "restart": "unless-stopped",
+      "stop_grace_period": 10,
+      "user": "0:1000",
+      "command": "serve --config /config/sockguard-bf36af85a1e0f393.yaml",
+      "network_mode": "none",
+      "mem_limit": "256m",
+      "volumes": [
+        {
+          "source": "/var/run/docker.sock",
+          "target": "/var/run/docker.sock",
+          "type": "bind",
+          "readOnly": true
+        },
+        {
+          "source": "{ServiceName}-docker-api",
+          "target": "/run/cashpilot-docker",
+          "type": "volume",
+          "existing": true
+        },
+        {
+          "source": "{ServiceName}-socket-policy",
+          "target": "/config",
+          "type": "volume",
+          "readOnly": true
+        }
+      ],
+      "environment": [
+        "SOCKGUARD_REQUEST_BODY_CONTAINER_CREATE_ALLOWED_BIND_MOUNTS={if Context.proxyBindMounts}{Context.proxyBindMounts}{else}/dev/null/cashpilot-bind-mounts-unset{/if}",
+        "SOCKGUARD_LOG_LEVEL=warn"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "/sockguard",
+          "verify",
+          "--config",
+          "/config/sockguard-bf36af85a1e0f393.yaml"
+        ],
+        "interval": 60,
+        "timeout": 10,
+        "retries": 3,
+        "start_period": 20
+      },
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        "WAKE_ALARM"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "depends_on": {
+        "{ServiceName}-migrate": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "labels": {
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      }
+    },
+    "{ServiceName}-worker": {
+      "image": "drumsergio/cashpilot-worker:3.6.0@sha256:230b853819a52c5260f7e596ed895fc34f885ec1c0f9ea099a840cee4d965747",
+      "container_name": "{ServiceName}-worker",
+      "restart": "unless-stopped",
+      "stop_grace_period": 10,
+      "network_mode": "{ServiceName}-owned",
+      "expose": [
+        "8081"
+      ],
+      "environment": [
+        "TZ=auto",
+        "CASHPILOT_UI_URL=http://{ServiceName}:8080",
+        "CASHPILOT_WORKER_NAME=local",
+        "DOCKER_HOST=unix:///run/cashpilot-docker/docker.sock",
+        "CASHPILOT_PROXY_POLICY=bf36af85a1e0f393",
+        "CASHPILOT_PROXY_BIND_MOUNTS={Context.proxyBindMounts}"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-docker-api",
+          "target": "/run/cashpilot-docker",
+          "type": "volume",
+          "existing": true
+        },
+        {
+          "source": "{ServiceName}-worker-data",
+          "target": "/data",
+          "type": "volume",
+          "existing": true
+        },
+        {
+          "source": "{ServiceName}-fleet",
+          "target": "/fleet",
+          "type": "volume",
+          "existing": true
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "depends_on": {
+        "{ServiceName}-socket-proxy": {}
+      },
+      "labels": {
+        "cashpilot.deployed-by": "worker",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      }
+    }
+  },
+  "networks": {
+    "{ServiceName}-owned": {
+      "labels": {
+        "cashpilot.deployed-by": "worker"
+      }
+    }
+  },
+  "volumes": {
+    "{ServiceName}-docker-api": {
+      "labels": {
+        "cashpilot.deployed-by": "worker"
+      }
+    },
+    "{ServiceName}-worker-data": {
+      "labels": {
+        "cashpilot.deployed-by": "worker"
+      }
+    },
+    "{ServiceName}-fleet": {
+      "labels": {
+        "cashpilot.deployed-by": "worker"
       }
     }
   }
