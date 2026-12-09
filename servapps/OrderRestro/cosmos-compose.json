@@ -1,0 +1,103 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "cookieSecure",
+        "label": "How will you open OrderRestro? Choose HTTPS unless you only use plain http:// on a LAN.",
+        "type": "select",
+        "initialValue": "true",
+        "options": [
+          ["true", "HTTPS (recommended)"],
+          ["false", "Plain HTTP on a local network"]
+        ]
+      }
+    ],
+    "post-install": [
+      {
+        "type": "info",
+        "name": "setup",
+        "label": "First start: open the logs of the container {ServiceName}-backend and copy the one-time setup token. Then open {RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}/signup and paste it to create the owner account. Sign-up closes after that."
+      }
+    ]
+  },
+  "minVersion": "0.22.23",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "environment": [
+        "BACKEND_URL=http://{ServiceName}-backend:4000"
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/OrderRestro/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:3000",
+          "mode": "SERVAPP",
+          "Timeout": 300000,
+          "ThrottlePerMinute": 12000,
+          "BlockCommonBots": true
+        }
+      ]
+    },
+    "{ServiceName}-backend": {
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0",
+      "container_name": "{ServiceName}-backend",
+      "hostname": "{ServiceName}-backend",
+      "restart": "unless-stopped",
+      "environment": [
+        "DATABASE_URL=postgresql://nodedr:{Passwords.0}@{ServiceName}-db:5432/nodedr_restaurant",
+        "JWT_EXPIRES_IN=12h",
+        "PORT=4000",
+        "CORS_ORIGIN={RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "COOKIE_SECURE={Context.cookieSecure}",
+        "UPLOADS_DIR=/data/uploads"
+      ],
+      "volumes": [
+        { "source": "{ServiceName}-uploads", "target": "/data/uploads", "type": "volume" },
+        { "source": "{ServiceName}-state", "target": "/data/state", "type": "volume" }
+      ],
+      "labels": {
+        "cosmos-persistent-env": "DATABASE_URL",
+        "cosmos-auto-update": "false",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      }
+    },
+    "{ServiceName}-db": {
+      "image": "postgres:16-alpine",
+      "container_name": "{ServiceName}-db",
+      "hostname": "{ServiceName}-db",
+      "restart": "unless-stopped",
+      "environment": [
+        "POSTGRES_USER=nodedr",
+        "POSTGRES_PASSWORD={Passwords.0}",
+        "POSTGRES_DB=nodedr_restaurant"
+      ],
+      "volumes": [
+        { "source": "{ServiceName}-pg", "target": "/var/lib/postgresql/data", "type": "volume" }
+      ],
+      "healthcheck": {
+        "test": ["CMD-SHELL", "pg_isready -U nodedr -d nodedr_restaurant"],
+        "interval": 5,
+        "timeout": 5,
+        "retries": 10
+      },
+      "labels": {
+        "cosmos-persistent-env": "POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB",
+        "cosmos-auto-update": "false",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      }
+    }
+  }
+}

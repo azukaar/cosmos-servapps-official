@@ -1,0 +1,9 @@
+{
+  "name": "OrderRestro",
+  "description": "Open-source restaurant POS: tables, kitchen display, billing, inventory and reports, with offline-capable tablets and phones.",
+  "longDescription": "<p>OrderRestro is a self-hosted point of sale for restaurants, cafes and takeaways. It covers table and counter ordering, a kitchen display, split and combined bills, customers, loyalty and discounts, stock and purchases, payroll, and daily reports.</p><p>This template runs three containers: the web app, the API backend and a PostgreSQL database. Only the web app is exposed through Cosmos; it forwards API calls to the backend on the private stack network.</p><p>On first start the backend prints a one-time setup token in its log (container <code>&lt;name&gt;-backend</code>). Open the app, go to <code>/signup</code> and paste that token to create the owner account. Sign-up is closed afterwards.</p>",
+  "tags": ["restaurant", "pos", "point-of-sale", "kitchen-display", "inventory", "billing", "self-hosted"],
+  "repository": "https://github.com/Raktim94/nodedr-restaurant-pos",
+  "image": "https://ghcr.io/raktim94/nodedr-restaurant-pos-web",
+  "supported_architectures": ["amd64", "arm64"]
+}
