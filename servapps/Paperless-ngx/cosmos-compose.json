@@ -222,7 +222,7 @@
       "environment": [
         "POSTGRES_DB=paperless",
         "POSTGRES_USER=paperless",
-        "POSTGRES_PASSWORD={Passwords.0}"
+        "POSTGRES_PASSWORD={Passwords.1}"
       ],
       "labels": {        
         "cosmos-persistent-env": "POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD",
