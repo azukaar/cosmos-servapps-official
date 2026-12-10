@@ -3,7 +3,7 @@
     "form": [
       {
         "name": "info",
-        "label": "rex runs on host networking and uses port 32400, so it cannot run beside Plex. The Plex apps reach it on your network at this server's LAN IP, port 32400. It gets no Cosmos route: an unclaimed rex takes its claim from local addresses, which a public route would include.",
+        "label": "rex runs on host networking and uses port 32400, so it cannot run beside Plex. The Plex apps reach it on your network at this server's LAN IP, port 32400. It gets no Cosmos route: the Plex apps connect to port 32400 directly, and rex takes its claim only from your own network.",
         "type": "info"
       }
     ],
