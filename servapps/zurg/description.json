@@ -1,7 +1,7 @@
 {
   "name": "zurg",
   "description": "zurg serves your Real-Debrid library as a WebDAV folder that Plex, Jellyfin, Emby and Infuse read like a normal drive, with a dashboard to manage it.",
-  "longDescription": "<p>zurg serves your Real-Debrid library as a WebDAV folder, with a dashboard to manage it. Plex, Jellyfin, Emby and Infuse read the folder like a normal drive, while the files stay on Real-Debrid and stream when played.</p><p>Movies and shows are sorted into folders of their own, and zurg repairs torrents whose files stop working. To give a media server a folder to scan, mount the WebDAV folder with rclone.</p><p>zurg is free, closed-source software from Debrid Media Manager.</p>",
+  "longDescription": "<p>zurg serves your Real-Debrid library as a WebDAV folder, with a dashboard to manage it. Plex, Jellyfin, Emby and Infuse read the folder like a normal drive, while the files stay on Real-Debrid and stream when played.</p><p>Movies and shows are sorted into folders of their own, and zurg repairs torrents whose files stop working. To give a media server a folder to scan, mount the WebDAV folder with rclone.</p><p>zurg is free, closed-source software from Debrid Media Manager. Website: <a href=\"https://zurg.debridmediamanager.com/\">zurg.debridmediamanager.com</a></p>",
   "tags": [
     "media",
     "webdav",
