@@ -1,0 +1,62 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "info",
+        "label": "rex runs on host networking and uses port 32400, so it cannot run beside Plex. The Plex apps reach it on your network at this server's LAN IP, port 32400. It gets no Cosmos route: an unclaimed rex takes its claim from local addresses, which a public route would include.",
+        "type": "info"
+      }
+    ],
+    "post-install": [
+      {
+        "type": "success",
+        "label": "rex is running, and rex-addons brings Internet Archive films into it about 10 minutes after the first start. Claim rex so it appears in your Plex apps. Claiming is at your own risk: rex is not made by Plex, so use a fresh free Plex account made for rex and share the server with your own account. 1. Signed in as that account, copy the claim-... token from https://www.plex.tv/claim (valid for about five minutes). 2. From a computer on your network, run: curl -X POST \"http://<this server's LAN IP>:32400/myplex/claim?token=claim-xxxx\" 3. In app.plex.tv, as that account, share the server with your own account under Settings, Manage Library Access. Setup and FAQ: https://notes.debridmediamanager.com/rex/"
+      }
+    ]
+  },
+  "minVersion": "0.16.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/debridmediamanager/rex:0.6.0",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "network_mode": "host",
+      "stop_grace_period": 30,
+      "labels": {
+        "cosmos-force-network-secured": "false",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/rex/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-config",
+          "target": "/config",
+          "type": "volume"
+        }
+      ]
+    },
+    "{ServiceName}-addons": {
+      "image": "ghcr.io/debridmediamanager/rex-addons:0.12.0",
+      "container_name": "{ServiceName}-addons",
+      "restart": "unless-stopped",
+      "network_mode": "host",
+      "depends_on": {
+        "{ServiceName}": {
+          "condition": "service_started"
+        }
+      },
+      "labels": {
+        "cosmos-force-network-secured": "false",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/rex/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-addons-data",
+          "target": "/data",
+          "type": "volume"
+        }
+      ]
+    }
+  }
+}
