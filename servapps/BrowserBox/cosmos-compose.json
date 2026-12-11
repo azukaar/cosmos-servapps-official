@@ -3,7 +3,7 @@
     "form": [
       {
         "name": "licenseKey",
-        "label": "BrowserBox license key (your own; get a 7-day evaluation at https://browserbox.io/go/cat-cosmos?to=evaluate)",
+        "label": "BrowserBox license key (your own; get a 7-day evaluation at https://browserbox.io/go/cat-cosmos?to=truenas)",
         "type": "password",
         "initialValue": ""
       },
