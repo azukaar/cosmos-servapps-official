@@ -1,0 +1,107 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "licenseKey",
+        "label": "BrowserBox license key (your own; get a 7-day evaluation at https://browserbox.io/go/cat-cosmos?to=truenas)",
+        "type": "password",
+        "initialValue": ""
+      },
+      {
+        "name": "acceptAgreement",
+        "label": "Accept the terms (https://dosaygo.com/terms.txt) and BrowserBox license (https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md)",
+        "type": "checkbox",
+        "initialValue": false
+      },
+      {
+        "name": "hostMain",
+        "label": "Main hostname (DNS must point at this server)",
+        "type": "hostname",
+        "initialValue": "browser.example.com"
+      },
+      {
+        "name": "hostAudio",
+        "label": "Audio hostname",
+        "type": "hostname",
+        "initialValue": "audio.example.com"
+      },
+      {
+        "name": "hostDocs",
+        "label": "Documents hostname",
+        "type": "hostname",
+        "initialValue": "docs.example.com"
+      },
+      {
+        "name": "hostDevtools",
+        "label": "DevTools hostname",
+        "type": "hostname",
+        "initialValue": "devtools.example.com"
+      }
+    ],
+    "post-install": [
+      {
+        "type": "info",
+        "name": "loginLink",
+        "label": "Read the generated login link on the Docker host: docker exec {ServiceName} cat /home/bbuser/.config/dosaygo/bbpro/login.link"
+      }
+    ]
+  },
+  "minVersion": "0.17.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/browserbox/browserbox:21.1.2@sha256:b115f1dee7a9b3339f097deddafa562f801c8fc336df0c467aab0db7bab0f337",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "cap_add": ["SYS_NICE"],
+      "stop_grace_period": 300,
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/BrowserBox/icon.png"
+      },
+      "environment": [
+        "LICENSE_KEY={Context.licenseKey}",
+        "BBX_TEST_AGREEMENT={Context.acceptAgreement}",
+        "PORT=8080",
+        "BBX_SERVICE_HOSTS={\"main\":\"{Context.hostMain}\",\"audio\":\"{Context.hostAudio}\",\"docs\":\"{Context.hostDocs}\",\"devtools\":\"{Context.hostDevtools}\"}"
+      ],
+      "volumes": [
+        { "source": "{ServiceName}-home", "target": "/home/bbuser", "type": "volume" },
+        { "target": "/dev/shm", "type": "tmpfs", "TmpfsOptions": { "SizeBytes": 1073741824 } }
+      ],
+      "routes": [
+        {
+          "name": "{ServiceName}-main",
+          "description": "BrowserBox main hostname",
+          "useHost": false,
+          "host": "{Context.hostMain}",
+          "target": "http://{ServiceName}:8080",
+          "mode": "SERVAPP"
+        },
+        {
+          "name": "{ServiceName}-audio",
+          "description": "BrowserBox audio hostname",
+          "useHost": false,
+          "host": "{Context.hostAudio}",
+          "target": "http://{ServiceName}:8080",
+          "mode": "SERVAPP"
+        },
+        {
+          "name": "{ServiceName}-docs",
+          "description": "BrowserBox documents hostname",
+          "useHost": false,
+          "host": "{Context.hostDocs}",
+          "target": "http://{ServiceName}:8080",
+          "mode": "SERVAPP"
+        },
+        {
+          "name": "{ServiceName}-devtools",
+          "description": "BrowserBox DevTools hostname",
+          "useHost": false,
+          "host": "{Context.hostDevtools}",
+          "target": "http://{ServiceName}:8080",
+          "mode": "SERVAPP"
+        }
+      ]
+    }
+  }
+}
