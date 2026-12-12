@@ -1,0 +1,62 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "token",
+        "label": "Your Real-Debrid API token, from https://real-debrid.com/apitoken",
+        "initialValue": "",
+        "type": "password"
+      },
+      {
+        "name": "info",
+        "label": "Cosmos's login protects zurg's dashboard and its WebDAV folder (/dav/). Apps on this server, such as Plex or rclone containers on the same Cosmos network, reach zurg directly at http://{ServiceName}:9999/dav/.",
+        "type": "info"
+      }
+    ],
+    "post-install": [
+      {
+        "type": "success",
+        "label": "zurg loads your library in the first minute or two. The token is written to zurg's config.yml on the first start; later changes go on the dashboard's Config page. zurg only starts serving once Real-Debrid accepts the token, so after a mistyped token, uninstall zurg with its volume and install it again."
+      }
+    ]
+  },
+  "minVersion": "0.7.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/debridmediamanager/zurg-public:v1.0.2",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "working_dir": "/config",
+      "entrypoint": [
+        "/app/zurg"
+      ],
+      "environment": [
+        "TOKEN={Context.token}",
+        "LOG_LEVEL=INFO"
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/zurg/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-config",
+          "target": "/config",
+          "type": "volume"
+        }
+      ],
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose zurg's dashboard and WebDAV folder to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:9999",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "AuthEnabled": true
+        }
+      ]
+    }
+  }
+}
