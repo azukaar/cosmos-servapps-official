@@ -1,0 +1,19 @@
+{
+  "name": "kwant",
+  "description": "Open-source, self-hosted team of AI bots that hand work to each other and check it before saying done.",
+  "longDescription": "<p>kwant is an open-source (AGPL-3.0), self-hosted team of AI bots in a single Rust binary. Bots share chats, hand work to each other with an @mention, run on a schedule, and ask you before risky steps. A task only counts as done once kwant has run the check itself.</p><p>Bring an AI account you already have (an API key, a Claude, Codex or Grok sign-in, or your own OpenAI- or Anthropic-compatible server) and ask your first question. Everything stays in one data folder on your Cosmos server. After install, copy the sign-in token shown by Cosmos and paste it on kwant's sign-in screen.</p><p>An open-source, self-hosted alternative to Grok Bot, Claude Duet and Dots.</p>",
+  "tags": [
+    "ai",
+    "agents",
+    "bots",
+    "automation",
+    "llm",
+    "self-hosted"
+  ],
+  "repository": "https://github.com/alexsergivan/kwant",
+  "image": "https://github.com/alexsergivan/kwant/pkgs/container/kwnt",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ]
+}
