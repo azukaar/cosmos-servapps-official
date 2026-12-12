@@ -1,0 +1,19 @@
+{
+  "name": "rex",
+  "description": "rex is a media server for the Plex apps that owns no files: it streams each movie and show from where it lives (a debrid service, a Usenet provider or any web server) when you press play.",
+  "longDescription": "<p>rex shows movies and shows to the Plex apps as a normal server, and when you press play it streams the file straight from where it lives: a debrid service, a Usenet provider or any web server. Nothing is downloaded first and nothing is scanned. Posters, summaries, watch state, Continue Watching and Fix Match work as on Plex.</p><p>This app runs rex with rex-addons, which brings public domain films from the Internet Archive with no setup. Any source that speaks rex's feed can add more.</p><p>rex is source-available and free for noncommercial use; rex-addons is MIT licensed. rex is not made by Plex. Website: <a href=\"https://rex.debridmediamanager.com/\">rex.debridmediamanager.com</a></p>",
+  "tags": [
+    "media",
+    "plex",
+    "streaming",
+    "debrid",
+    "movies",
+    "tv"
+  ],
+  "repository": "https://github.com/debridmediamanager/rex",
+  "image": "https://github.com/debridmediamanager/rex/pkgs/container/rex",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ]
+}
