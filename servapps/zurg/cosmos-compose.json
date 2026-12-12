@@ -23,7 +23,7 @@
   "minVersion": "0.7.0",
   "services": {
     "{ServiceName}": {
-      "image": "ghcr.io/debridmediamanager/zurg-public:v1.0.1",
+      "image": "ghcr.io/debridmediamanager/zurg-public:v1.0.2",
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
       "working_dir": "/config",
