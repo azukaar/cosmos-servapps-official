@@ -1,0 +1,59 @@
+{
+  "cosmos-installer": {
+    "form": {
+      "Origin": {
+        "type": "text",
+        "label": "Public address of kwant, if you open it through a domain (for example https://kwant.example.com). Leave empty to skip.",
+        "initialValue": ""
+      }
+    },
+    "post-install": [
+      {
+        "type": "info",
+        "name": "signin",
+        "label": "kwant asks for a sign-in token the first time you open it. Open the kwant container in Cosmos, look at its environment for KWNT_API_TOKEN and paste that value on the sign-in screen. The browser then stays signed in for a year."
+      }
+    ]
+  },
+  "minVersion": "0.14.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/alexsergivan/kwnt:latest",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "init": true,
+      "environment": [
+        "KWNT_API_TOKEN={Passwords.0}",
+        "KWNT_ALLOWED_ORIGINS={Context.Origin}",
+        "KWNT_SIGNIN_HINT=Use the token Cosmos made for kwant: open this container in Cosmos and copy KWNT_API_TOKEN from its environment."
+      ],
+      "labels": {
+        "cosmos-persistent-env": "KWNT_API_TOKEN",
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Kwant/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/data",
+          "type": "volume"
+        }
+      ],
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:8799",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "BlockCommonBots": true,
+          "SmartShield": {
+            "Enabled": true
+          }
+        }
+      ]
+    }
+  }
+}
