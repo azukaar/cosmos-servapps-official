@@ -6,13 +6,19 @@
         "label": "Put SolidPing behind Cosmos admin login? Leave this off if you use public status pages, heartbeats or the API from other machines.",
         "initialValue": false,
         "type": "checkbox"
+      },
+      {
+        "name": "adminPassword",
+        "label": "First password of admin@solidping.io (you are asked to change it at first login)",
+        "initialValue": "{Passwords.0}",
+        "type": "text"
       }
     ],
     "post-install": [
       {
         "name": "firstLogin",
         "type": "warning",
-        "label": "First login: admin@solidping.io / solidpass, organization \"default\". Change the password right after."
+        "label": "First login: admin@solidping.io, organization \"default\", with the password from the install form. You are asked to change it right away."
       }
     ]
   },
@@ -24,7 +30,8 @@
       "hostname": "{ServiceName}",
       "restart": "unless-stopped",
       "environment": [
-        "SP_BASE_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}"
+        "SP_BASE_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "SP_ADMIN_PASSWORD={Context.adminPassword}"
       ],
       "labels": {
         "cosmos-force-network-secured": "true",
