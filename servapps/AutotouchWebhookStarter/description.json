@@ -1,0 +1,9 @@
+{
+  "name": "Autotouch Webhook Starter",
+  "description": "Lightweight TypeScript inbound webhook receiver and B2B lead/company sync service for Autotouch AI.",
+  "longDescription": "<p>Autotouch Webhook Starter is an open-source, zero-runtime-dependency TypeScript service that receives inbound form and CRM webhooks, validates and normalizes payloads, supports optional HMAC-SHA256 signature verification, and syncs B2B leads and companies to <a href=\"https://www.autotouch.ai\">Autotouch AI</a>.</p><p>Leave <code>AUTOTOUCH_API_KEY</code> blank on first deploy to boot in Dry-Run Preview mode and test payloads through the built-in status dashboard at <code>/</code> and JSON health check at <code>/api/health</code>.</p>",
+  "tags": ["webhooks", "crm", "sales", "automation", "developer-tools"],
+  "repository": "https://github.com/Autotouch-AI/autotouch-webhook-starter",
+  "image": "https://ghcr.io/autotouch-ai/autotouch-webhook-starter:0.1.0",
+  "supported_architectures": ["amd64", "arm64"]
+}

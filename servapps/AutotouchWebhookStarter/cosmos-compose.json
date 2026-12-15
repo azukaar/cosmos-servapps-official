@@ -1,0 +1,76 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "autotouchApiKey",
+        "label": "Autotouch Developer API Key (leave blank for Dry-Run Preview mode)",
+        "initialValue": "",
+        "type": "password"
+      },
+      {
+        "name": "autotouchApiBaseUrl",
+        "label": "Autotouch API Base URL",
+        "initialValue": "https://app.autotouch.ai/api",
+        "type": "text"
+      },
+      {
+        "name": "webhookSigningSecret",
+        "label": "Optional HMAC-SHA256 Webhook Signing Secret",
+        "initialValue": "",
+        "type": "password"
+      },
+      {
+        "name": "syncCompanies",
+        "label": "Automatically look up and create company records",
+        "initialValue": true,
+        "type": "checkbox"
+      }
+    ],
+    "post-install": [
+      {
+        "type": "info",
+        "label": "Open the status dashboard at / to verify configuration and send a test webhook. Health check is available at /api/health. Set AUTOTOUCH_API_KEY when ready to switch from Dry-Run Preview to live lead/company sync."
+      }
+    ]
+  },
+  "minVersion": "0.13.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/autotouch-ai/autotouch-webhook-starter:0.1.0",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "environment": [
+        "PORT=8080",
+        "AUTOTOUCH_API_BASE_URL={Context.autotouchApiBaseUrl}",
+        "SYNC_COMPANIES={if Context.syncCompanies}true{else}false{/if}",
+        "DRY_RUN=false"
+        {if Context.autotouchApiKey}
+        , "AUTOTOUCH_API_KEY={Context.autotouchApiKey}"
+        {/if}
+        {if Context.webhookSigningSecret}
+        , "WEBHOOK_SIGNING_SECRET={Context.webhookSigningSecret}"
+        {/if}
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/AutotouchWebhookStarter/icon.png"
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:8080",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "ThrottlePerMinute": 12000,
+          "BlockCommonBots": true,
+          "SmartShield": {
+            "Enabled": true
+          }
+        }
+      ]
+    }
+  }
+}
