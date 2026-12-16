@@ -53,6 +53,7 @@
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
       "cap_add": ["SYS_NICE"],
+      "security_opt": ["seccomp=unconfined"],
       "stop_grace_period": 300,
       "labels": {
         "cosmos-force-network-secured": "true",
@@ -66,7 +67,7 @@
       ],
       "volumes": [
         { "source": "{ServiceName}-home", "target": "/home/bbuser", "type": "volume" },
-        { "target": "/dev/shm", "type": "tmpfs", "TmpfsOptions": { "SizeBytes": 1073741824 } }
+        { "source": "/dev/shm", "target": "/dev/shm", "type": "bind" }
       ],
       "routes": [
         {
