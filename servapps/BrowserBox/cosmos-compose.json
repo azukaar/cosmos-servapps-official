@@ -15,25 +15,25 @@
       },
       {
         "name": "hostMain",
-        "label": "Main hostname (DNS must point at this server)",
+        "label": "Main hostname (46 characters or fewer; DNS must point at this server)",
         "type": "hostname",
         "initialValue": "browser.example.com"
       },
       {
         "name": "hostAudio",
-        "label": "Audio hostname",
+        "label": "Audio hostname (46 characters or fewer)",
         "type": "hostname",
         "initialValue": "audio.example.com"
       },
       {
         "name": "hostDocs",
-        "label": "Documents hostname",
+        "label": "Documents hostname (46 characters or fewer)",
         "type": "hostname",
         "initialValue": "docs.example.com"
       },
       {
         "name": "hostDevtools",
-        "label": "DevTools hostname",
+        "label": "DevTools hostname (46 characters or fewer)",
         "type": "hostname",
         "initialValue": "devtools.example.com"
       }
