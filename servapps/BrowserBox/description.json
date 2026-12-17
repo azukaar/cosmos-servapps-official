@@ -1,0 +1,9 @@
+{
+  "name": "BrowserBox",
+  "description": "Remote browser isolation you host yourself: a full Chromium browser streamed to any device. Commercial software, bring your own license key.",
+  "longDescription": "<p>BrowserBox runs a real Chromium browser on your own infrastructure and streams it to your team or into your product, with audio, document viewing and devtools. Sessions stay on your server instead of the endpoint.</p><p>This is commercial software. The template runs the official image and needs your own BrowserBox license key and acceptance of the license terms. Get a 7-day paid evaluation at <a href=\"https://browserbox.io/go/cat-cosmos?to=truenas\">browserbox.io</a>. Plan for at least 4 GB RAM and four hostnames that all point at this server.</p>",
+  "tags": ["browser", "remote-browser", "isolation", "security", "byol"],
+  "repository": "https://github.com/BrowserBox/BrowserBox",
+  "image": "https://github.com/BrowserBox/BrowserBox/pkgs/container/browserbox",
+  "supported_architectures": ["amd64", "arm64"]
+}
