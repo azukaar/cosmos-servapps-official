@@ -15,25 +15,25 @@
       },
       {
         "name": "hostMain",
-        "label": "Main hostname (46 characters or fewer; DNS must point at this server)",
+        "label": "Main hostname (DNS must point at this server)",
         "type": "hostname",
         "initialValue": "browser.example.com"
       },
       {
         "name": "hostAudio",
-        "label": "Audio hostname (46 characters or fewer)",
+        "label": "Audio hostname",
         "type": "hostname",
         "initialValue": "audio.example.com"
       },
       {
         "name": "hostDocs",
-        "label": "Documents hostname (46 characters or fewer)",
+        "label": "Documents hostname",
         "type": "hostname",
         "initialValue": "docs.example.com"
       },
       {
         "name": "hostDevtools",
-        "label": "DevTools hostname (46 characters or fewer)",
+        "label": "DevTools hostname",
         "type": "hostname",
         "initialValue": "devtools.example.com"
       }
@@ -49,7 +49,7 @@
   "minVersion": "0.17.0",
   "services": {
     "{ServiceName}": {
-      "image": "ghcr.io/browserbox/browserbox:21.1.2@sha256:b115f1dee7a9b3339f097deddafa562f801c8fc336df0c467aab0db7bab0f337",
+      "image": "ghcr.io/browserbox/browserbox:21.1.4@sha256:b29fd2990dd98d9eb6bb10071953bf01079f518f1a208efa0749f84f9f4c1078",
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
       "cap_add": ["SYS_NICE"],
