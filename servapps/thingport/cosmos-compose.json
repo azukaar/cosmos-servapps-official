@@ -1,6 +1,21 @@
 {
   "minVersion": "0.9.0",
-  "cosmos-installer": {},
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "authSecret",
+        "label": "Session secret (required - it signs the login sessions; generate one with: openssl rand -base64 32)",
+        "initialValue": "",
+        "type": "password"
+      },
+      {
+        "name": "dbPassword",
+        "label": "Database password (required - choose a strong password, letters and digits only)",
+        "initialValue": "",
+        "type": "password"
+      }
+    ]
+  },
   "services": {
     "{ServiceName}": {
       "image": "ghcr.io/thingport/thingport:1.10.1",
@@ -8,9 +23,9 @@
       "restart": "unless-stopped",
       "stop_grace_period": "30s",
       "environment": [
-        "AUTH_SECRET={Passwords.0}",
+        "AUTH_SECRET={Context.authSecret}",
         "FILE_STORAGE=/app/storage",
-        "DATABASE_URL=postgresql://thingport:{Passwords.1}@{ServiceName}-db:5432/thingport?schema=public",
+        "DATABASE_URL=postgresql://thingport:{Context.dbPassword}@{ServiceName}-db:5432/thingport?schema=public",
         "FLARESOLVERR_URL=http://{ServiceName}-flaresolverr:8191/v1"
       ],
       "volumes": [
@@ -55,7 +70,7 @@
       "restart": "unless-stopped",
       "environment": [
         "POSTGRES_USER=thingport",
-        "POSTGRES_PASSWORD={Passwords.1}",
+        "POSTGRES_PASSWORD={Context.dbPassword}",
         "POSTGRES_DB=thingport"
       ],
       "volumes": [
