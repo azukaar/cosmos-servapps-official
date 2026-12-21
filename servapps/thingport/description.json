@@ -1,0 +1,9 @@
+{
+  "name": "Thingport",
+  "description": "A self-hosted library that imports, organises, designs, and never loses your favourite 3D print models.",
+  "longDescription": "<p>Thingport is a self-hosted library for your 3D print models. It imports models from the sites you use, organises them, lets you design, and keeps them safe so you never lose a favourite.</p><p>This template runs Thingport with its own PostgreSQL database and a FlareSolverr container used for imports from sites behind bot checks.</p>",
+  "tags": ["thingport", "3d-printing", "self-hosted", "library", "open-source"],
+  "repository": "https://github.com/Thingport/Thingport",
+  "image": "https://github.com/Thingport/Thingport/pkgs/container/thingport",
+  "supported_architectures": ["amd64", "arm64"]
+}
