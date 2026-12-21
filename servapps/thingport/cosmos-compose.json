@@ -1,0 +1,88 @@
+{
+  "minVersion": "0.9.0",
+  "cosmos-installer": {},
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/thingport/thingport:1.10.1",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "stop_grace_period": "30s",
+      "environment": [
+        "AUTH_SECRET={Passwords.0}",
+        "FILE_STORAGE=/app/storage",
+        "DATABASE_URL=postgresql://thingport:{Passwords.1}@{ServiceName}-db:5432/thingport?schema=public",
+        "FLARESOLVERR_URL=http://{ServiceName}-flaresolverr:8191/v1"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-storage",
+          "target": "/app/storage",
+          "type": "volume"
+        }
+      ],
+      "depends_on": [
+        "{ServiceName}-db",
+        "{ServiceName}-flaresolverr"
+      ],
+      "labels": {
+        "cosmos-persistent-env": "AUTH_SECRET, DATABASE_URL",
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/thingport/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:8080",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "ThrottlePerMinute": 12000,
+          "BlockCommonBots": true,
+          "SmartShield": {
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    "{ServiceName}-db": {
+      "image": "postgres:16-alpine",
+      "container_name": "{ServiceName}-db",
+      "hostname": "{ServiceName}-db",
+      "restart": "unless-stopped",
+      "environment": [
+        "POSTGRES_USER=thingport",
+        "POSTGRES_PASSWORD={Passwords.1}",
+        "POSTGRES_DB=thingport"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-postgres-data",
+          "target": "/var/lib/postgresql/data",
+          "type": "volume"
+        }
+      ],
+      "labels": {
+        "cosmos-persistent-env": "POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      }
+    },
+    "{ServiceName}-flaresolverr": {
+      "image": "ghcr.io/flaresolverr/flaresolverr:v3.5.2",
+      "container_name": "{ServiceName}-flaresolverr",
+      "hostname": "{ServiceName}-flaresolverr",
+      "restart": "unless-stopped",
+      "environment": [
+        "LOG_LEVEL=info"
+      ],
+      "labels": {
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      }
+    }
+  }
+}
