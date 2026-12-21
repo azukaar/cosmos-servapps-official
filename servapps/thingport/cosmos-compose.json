@@ -11,7 +11,8 @@
         "AUTH_SECRET={Passwords.1}{Passwords.2}",
         "FILE_STORAGE=/app/storage",
         "DATABASE_URL=postgresql://thingport:{Passwords.0}@{ServiceName}-db:5432/thingport?schema=public",
-        "FLARESOLVERR_URL=http://{ServiceName}-flaresolverr:8191/v1"
+        "FLARESOLVERR_URL=http://{ServiceName}-flaresolverr:8191/v1",
+        "PUBLIC_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}"
       ],
       "volumes": [
         {
