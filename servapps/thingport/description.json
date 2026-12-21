@@ -5,5 +5,5 @@
   "tags": ["thingport", "3d-printing", "self-hosted", "library", "open-source"],
   "repository": "https://github.com/Thingport/Thingport",
   "image": "https://github.com/Thingport/Thingport/pkgs/container/thingport",
-  "supported_architectures": ["amd64"]
+  "supported_architectures": ["amd64", "arm64"]
 }
