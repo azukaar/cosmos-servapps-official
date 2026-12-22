@@ -1,0 +1,9 @@
+{
+  "name": "OpenTodoFamily",
+  "description": "Chores, shopping and meals for the people you live with, on your own OpenTodo.",
+  "longDescription": "<p>OpenTodoFamily is an open-source app for the people you live with: who does what today, a shopping list sorted by aisle that works in the store without a network, meals, and a screen for the kitchen.</p><p>It needs an OpenTodo, version 1.18 or later, on this server or anywhere it can reach; everything is kept there. Cosmos shows a setup code after the install: enter it, give the address of your OpenTodo and sign in with the account that owns the workspace of your home.</p><p>Documentation: <a href=\"https://github.com/OpenTodoApp/OpenTodoFamily/tree/main/docs\">github.com/OpenTodoApp/OpenTodoFamily</a></p>",
+  "tags": ["productivity", "family", "chores", "shopping", "meals", "self-hosted"],
+  "repository": "https://github.com/OpenTodoApp/OpenTodoFamily",
+  "image": "ghcr.io/opentodoapp/opentodofamily:latest",
+  "supported_architectures": ["amd64", "arm64"]
+}
