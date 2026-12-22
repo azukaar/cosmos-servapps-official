@@ -5,7 +5,7 @@
             {
                 "name": "esploraUrl",
                 "label": "Esplora API used for wallet history (use your own Esplora server for privacy)",
-                "initialValue": "https://blockstream.info/api",
+                "initialValue": "https://mempool.space/api",
                 "type": "text"
             },
             {
@@ -29,7 +29,7 @@
     "services": {
         "{ServiceName}": {
             "container_name": "{ServiceName}",
-            "image": "ghcr.io/upliftedrockband/hodler:1.2.0@sha256:e01424c46fa5d6b5fd9db8222aa48e350140041833bed28de0afaf87c99300d6",
+            "image": "ghcr.io/upliftedrockband/hodler:1.2.1@sha256:cf3f82d6c7560fe1103056daf175748fac428da9f02c85b7aec8d3c6cb5c31bd",
             "restart": "unless-stopped",
             "environment": [
                 "POSTGRES_HOST={ServiceName}-postgres",
@@ -39,7 +39,7 @@
                 "POSTGRES_DB=hodler",
                 "HODLER_SECRETS_DIR=/data/secrets",
                 "REGISTRATION_MODE=FirstUserOnly",
-                "BITCOIN_BLOCKSTREAM_URL={Context.esploraUrl}",
+                "BITCOIN_ESPLORA_URL={Context.esploraUrl}",
                 "MARKET_FEEDS_ENABLED={Context.marketFeeds}"
             ],
             "labels": {
