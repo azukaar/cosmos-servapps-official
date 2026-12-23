@@ -1,0 +1,25 @@
+{
+  "name": "Memento",
+  "description": "Note-taking app with optional AI: search by meaning, suggested titles and labels, answers taken from your notes.",
+  "longDescription": "<p>Memento is a note-taking app. It finds a note by its meaning, suggests a title, labels and where to file it, shows older notes on the same subject while you write, and answers questions from your notes. It also has tabs, a page with all your tasks, flashcards, web publishing, and imports from Evernote, Notion and Markdown.</p><p>AI is optional and can run on your own server with Ollama. An MCP server lets Claude and other assistants work with your notes. The interface and the guide are in 15 languages.</p>",
+  "tags": [
+    "notes",
+    "productivity",
+    "ai",
+    "mcp",
+    "markdown",
+    "self-hosted"
+  ],
+  "repository": "https://github.com/serameza/memento",
+  "image": "https://ghcr.io/serameza/memento",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "translation": {
+    "fr": {
+      "description": "Logiciel de prise de notes avec IA en option : recherche par le sens, titres et étiquettes proposés, réponses tirées de vos notes.",
+      "longDescription": "<p>Memento est un logiciel de prise de notes. Il retrouve une note par son sens, propose un titre, des étiquettes et un endroit où la ranger, montre les anciennes notes sur le même sujet pendant que vous écrivez, et répond à vos questions à partir de vos notes. Il a aussi des onglets, une page avec toutes vos tâches, des cartes de révision, la publication sur le web, et l’import depuis Evernote, Notion et Markdown.</p><p>L’IA est facultative et peut tourner sur votre serveur avec Ollama. Un serveur MCP permet à Claude et à d’autres assistants de travailler avec vos notes. L’interface et le guide sont en 15 langues.</p>"
+    }
+  }
+}

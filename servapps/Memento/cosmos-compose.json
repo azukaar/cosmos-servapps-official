@@ -1,0 +1,156 @@
+{
+  "cosmos-installer": {
+    "post-install": [
+      {
+        "type": "info",
+        "name": "firstAccount",
+        "label": "Open Memento and create your account: the first account is the administrator."
+      }
+    ],
+    "translation": {
+      "fr": {
+        "post-install.firstAccount.label": "Ouvrez Memento et créez votre compte : le premier compte est l’administrateur."
+      },
+      "de": {
+        "post-install.firstAccount.label": "Öffnen Sie Memento und erstellen Sie Ihr Konto: Das erste Konto ist der Administrator."
+      }
+    }
+  },
+  "minVersion": "0.16.0",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/serameza/memento:latest",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "environment": [
+        "DATABASE_URL=postgresql://memento:{Passwords.0}@{ServiceName}-postgres:5432/memento",
+        "REDIS_URL=redis://{ServiceName}-redis:6379",
+        "MCP_INTERNAL_URL=http://{ServiceName}-mcp:3001",
+        "MCP_SERVER_MODE=sse",
+        "NEXTAUTH_URL=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "NEXTAUTH_SECRET={Passwords.1}{Passwords.2}",
+        "MASTER_ENCRYPTION_KEY={Passwords.3}{Passwords.1}",
+        "CRON_SECRET={Passwords.2}{Passwords.3}"
+      ],
+      "labels": {
+        "cosmos-persistent-env": "DATABASE_URL, NEXTAUTH_SECRET, MASTER_ENCRYPTION_KEY, CRON_SECRET",
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Memento/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-uploads",
+          "target": "/app/data/uploads",
+          "type": "volume"
+        },
+        {
+          "source": "{ServiceName}-backups",
+          "target": "/app/data/backups",
+          "type": "volume"
+        }
+      ],
+      "depends_on": {
+        "{ServiceName}-postgres": {},
+        "{ServiceName}-redis": {},
+        "{ServiceName}-mcp": {}
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Expose {ServiceName} to the web",
+          "useHost": true,
+          "target": "http://{ServiceName}:3000",
+          "mode": "SERVAPP",
+          "Timeout": 14400000,
+          "ThrottlePerMinute": 12000,
+          "SmartShield": {
+            "Enabled": true
+          }
+        }
+      ]
+    },
+    "{ServiceName}-mcp": {
+      "image": "ghcr.io/serameza/memento-mcp:latest",
+      "container_name": "{ServiceName}-mcp",
+      "hostname": "{ServiceName}-mcp",
+      "restart": "unless-stopped",
+      "environment": [
+        "DATABASE_URL=postgresql://memento:{Passwords.0}@{ServiceName}-postgres:5432/memento",
+        "APP_BASE_URL=http://{ServiceName}:3000",
+        "MCP_MODE=sse",
+        "MCP_REQUIRE_AUTH=true"
+      ],
+      "labels": {
+        "cosmos-persistent-env": "DATABASE_URL",
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Memento/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "depends_on": {
+        "{ServiceName}-postgres": {}
+      }
+    },
+    "{ServiceName}-postgres": {
+      "image": "pgvector/pgvector:pg16",
+      "container_name": "{ServiceName}-postgres",
+      "hostname": "{ServiceName}-postgres",
+      "restart": "unless-stopped",
+      "environment": [
+        "POSTGRES_USER=memento",
+        "POSTGRES_PASSWORD={Passwords.0}",
+        "POSTGRES_DB=memento"
+      ],
+      "labels": {
+        "cosmos-persistent-env": "POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB",
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Memento/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-postgres",
+          "target": "/var/lib/postgresql/data",
+          "type": "volume"
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U memento"
+        ],
+        "interval": 10,
+        "timeout": 5,
+        "retries": 5,
+        "start_period": 30
+      }
+    },
+    "{ServiceName}-redis": {
+      "image": "redis:7-alpine",
+      "container_name": "{ServiceName}-redis",
+      "hostname": "{ServiceName}-redis",
+      "restart": "unless-stopped",
+      "command": "redis-server --appendonly yes",
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Memento/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-redis",
+          "target": "/data",
+          "type": "volume"
+        }
+      ]
+    }
+  }
+}
