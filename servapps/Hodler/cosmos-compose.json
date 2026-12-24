@@ -1,0 +1,129 @@
+{
+    "minVersion": "0.18.4",
+    "cosmos-installer": {
+        "form": [
+            {
+                "name": "esploraUrl",
+                "label": "Esplora API used for wallet history (use your own Esplora server for privacy)",
+                "initialValue": "https://mempool.space/api",
+                "type": "text"
+            },
+            {
+                "name": "marketFeeds",
+                "label": "Show news headlines and the fear & greed index (third-party feeds; an administrator can also toggle this in Settings)",
+                "initialValue": true,
+                "type": "checkbox"
+            }
+        ],
+        "post-install": [
+            {
+                "type": "success",
+                "label": "Hodler is starting at https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}. The first account you create there becomes the owner; sign-up closes afterwards."
+            },
+            {
+                "type": "warning",
+                "label": "Hodler keeps its signing and encryption keys in the {ServiceName}-data volume. Back it up together with the {ServiceName}-postgres-data volume."
+            }
+        ]
+    },
+    "services": {
+        "{ServiceName}": {
+            "container_name": "{ServiceName}",
+            "image": "ghcr.io/upliftedrockband/hodler:1.2.2@sha256:99df8bf028e2631d01cbcb8dc292dfea6f8edf2dd95b6c703cc0407831c2a681",
+            "restart": "unless-stopped",
+            "environment": [
+                "POSTGRES_HOST={ServiceName}-postgres",
+                "POSTGRES_PORT=5432",
+                "POSTGRES_USER=hodler",
+                "POSTGRES_PASSWORD={Passwords.0}",
+                "POSTGRES_DB=hodler",
+                "HODLER_SECRETS_DIR=/data/secrets",
+                "REGISTRATION_MODE=FirstUserOnly",
+                "BITCOIN_ESPLORA_URL={Context.esploraUrl}",
+                "MARKET_FEEDS_ENABLED={Context.marketFeeds}"
+            ],
+            "labels": {
+                "cosmos-force-network-secured": "true",
+                "cosmos-auto-update": "true",
+                "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Hodler/icon.png",
+                "cosmos-stack": "{ServiceName}",
+                "cosmos-stack-main": "{ServiceName}"
+            },
+            "volumes": [
+                {
+                    "source": "{ServiceName}-data",
+                    "target": "/data",
+                    "type": "volume"
+                }
+            ],
+            "depends_on": {
+                "{ServiceName}-postgres": {
+                    "condition": "service_healthy"
+                }
+            },
+            "healthcheck": {
+                "test": [
+                    "CMD",
+                    "dotnet",
+                    "/app/Hodler.ApiService.dll",
+                    "--healthcheck"
+                ],
+                "interval": 30,
+                "start_period": 90
+            },
+            "routes": [
+                {
+                    "name": "{ServiceName}",
+                    "description": "Expose {ServiceName} to the web",
+                    "useHost": true,
+                    "target": "http://{ServiceName}:8080",
+                    "mode": "SERVAPP",
+                    "Timeout": 14400000,
+                    "ThrottlePerMinute": 12000,
+                    "BlockCommonBots": true,
+                    "SmartShield": {
+                        "Enabled": true
+                    }
+                }
+            ]
+        },
+        "{ServiceName}-postgres": {
+            "image": "postgres:16-alpine",
+            "container_name": "{ServiceName}-postgres",
+            "hostname": "{ServiceName}-postgres",
+            "restart": "unless-stopped",
+            "environment": [
+                "POSTGRES_USER=hodler",
+                "POSTGRES_PASSWORD={Passwords.0}",
+                "POSTGRES_DB=hodler"
+            ],
+            "healthcheck": {
+                "test": [
+                    "CMD",
+                    "pg_isready",
+                    "-U",
+                    "hodler",
+                    "-d",
+                    "hodler"
+                ],
+                "interval": 10,
+                "start_period": 30
+            },
+            "labels": {
+                "cosmos-persistent-env": "POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD",
+                "cosmos-force-network-secured": "true",
+                "cosmos-auto-update": "true",
+                "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Hodler/icon.png",
+                "cosmos-stack": "{ServiceName}",
+                "cosmos-stack-main": "{ServiceName}"
+            },
+            "volumes": [
+                {
+                    "source": "{ServiceName}-postgres-data",
+                    "target": "/var/lib/postgresql/data",
+                    "type": "volume"
+                }
+            ]
+        }
+    }
+}
