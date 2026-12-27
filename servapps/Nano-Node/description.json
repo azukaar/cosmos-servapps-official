@@ -1,0 +1,9 @@
+{
+  "name": "Nano Node",
+  "description": "Run your own node of the Nano (XNO) network: feeless payments that confirm in under a second. Other apps on the server can check and track payments through its RPC.",
+  "longDescription": "<p>Nano is a digital currency with no transaction fees, where a payment is confirmed in under a second. This app runs the official Nano node (<a href=\"https://github.com/nanocurrency/nano-node\">nano-node</a>), which joins the live network, keeps a copy of the ledger and answers RPC requests.</p><p>A node of your own lets shops, invoicing tools and payment processors on your server check balances, watch for incoming payments and look up blocks without relying on a third party.</p><p>The node holds no wallet keys by default and its RPC refuses control commands (sending, wallet management). The RPC is on port 7076 and the websocket on port 7078, both reachable from other containers on the same network. Only the peering port 7075 is published.</p><p>The first sync downloads the whole ledger, which takes many hours and over 100 GB of disk space, so put the data volume on a large disk. Official images are built for amd64 only.</p>",
+  "tags": ["nano", "xno", "cryptocurrency", "payments", "blockchain", "node", "rpc"],
+  "repository": "https://github.com/nanocurrency/nano-node",
+  "image": "nanocurrency/nano:V28.2",
+  "supported_architectures": ["amd64"]
+}

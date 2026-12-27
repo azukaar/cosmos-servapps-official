@@ -1,0 +1,32 @@
+{
+  "minVersion": "0.7.0",
+  "cosmos-installer": {
+    "post-install": [
+      {
+        "type": "info",
+        "label": "The node is now syncing the ledger, which can take many hours and needs over 100 GB of disk space. Other containers on the same network can reach its RPC at http://{ServiceName}:7076 and its websocket at ws://{ServiceName}:7078. RPC control commands (sending, wallet management) are disabled."
+      }
+    ]
+  },
+  "services": {
+    "{ServiceName}": {
+      "image": "nanocurrency/nano:V28.2",
+      "container_name": "{ServiceName}",
+      "hostname": "{ServiceName}",
+      "restart": "unless-stopped",
+      "labels": {
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Nano-Node/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/root",
+          "type": "volume"
+        }
+      ],
+      "ports": [
+        "7075:7075/tcp"
+      ]
+    }
+  }
+}
