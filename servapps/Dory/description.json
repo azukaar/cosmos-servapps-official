@@ -1,0 +1,15 @@
+{
+  "name": "Dory",
+  "description": "Explore databases, write SQL and chart query results in your browser.",
+  "longDescription": "<p>Dory is a self-hosted SQL client and data analysis workspace. Browse tables and relationships in a schema diagram, edit queries in multiple tabs, and turn results into charts or exports.</p><p>Connect to databases such as PostgreSQL, MySQL and ClickHouse. For ClickHouse, you can also inspect slow queries and monitor latency and throughput.</p><p>This single-container installation stores Dory's own data in embedded PGlite. Before installing, run <code>openssl rand -hex 32</code> for the authentication secret and <code>openssl rand -base64 32</code> for the connection encryption key. Save both outputs securely for restores.</p>",
+  "tags": ["database", "sql", "analytics", "postgresql", "mysql", "clickhouse"],
+  "repository": "https://github.com/dorylab/dory",
+  "image": "https://hub.docker.com/r/dorylab/dory",
+  "supported_architectures": ["amd64", "arm64"],
+  "translation": {
+    "cn": {
+      "description": "在浏览器中探索数据库、编写 SQL，并将查询结果绘制成图表。",
+      "longDescription": "<p>Dory 是一款可自托管的 SQL 客户端和数据分析工具。你可以在关系图中查看表结构，在多个标签页中编辑查询，还可以将查询结果绘制成图表或导出。</p><p>Dory 支持连接 PostgreSQL、MySQL、ClickHouse 等数据库。对于 ClickHouse，还可以查看慢查询，监控延迟和吞吐量。</p><p>此模板使用单容器部署，Dory 通过内置的 PGlite 保存自身数据。安装前，请运行 <code>openssl rand -hex 32</code> 生成认证密钥，再运行 <code>openssl rand -base64 32</code> 生成连接加密密钥。请妥善保存两项输出，以便恢复数据。</p>"
+    }
+  }
+}

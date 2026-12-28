@@ -1,0 +1,82 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "name": "authSecret",
+        "label": "Authentication secret (run openssl rand -hex 32)",
+        "type": "password",
+        "initialValue": ""
+      },
+      {
+        "name": "connectionKey",
+        "label": "Connection encryption key (run openssl rand -base64 32)",
+        "type": "password",
+        "initialValue": ""
+      }
+    ],
+    "post-install": [
+      {
+        "name": "access",
+        "type": "info",
+        "label": "Open {RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host} and create a Dory account after signing in to Cosmos. Keep Cosmos authentication enabled because Dory allows registration without email verification."
+      },
+      {
+        "name": "backup",
+        "type": "warning",
+        "label": "Back up the data volume and store both keys securely. Reuse the same keys when restoring Dory. The encryption key is required to read saved connection credentials."
+      }
+    ],
+    "translation": {
+      "cn": {
+        "form.authSecret.label": "认证密钥（运行 openssl rand -hex 32 生成）",
+        "form.connectionKey.label": "连接加密密钥（运行 openssl rand -base64 32 生成）",
+        "post-install.access.label": "打开 {RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}，登录 Cosmos 后注册 Dory 账号。Dory 注册时无需验证邮箱，请保持 Cosmos 登录保护开启。",
+        "post-install.backup.label": "请备份数据卷并安全保存两项密钥。恢复 Dory 时请使用原密钥，否则无法解密已保存的连接凭据。"
+      }
+    }
+  },
+  "minVersion": "0.22.23",
+  "services": {
+    "{ServiceName}": {
+      "image": "dorylab/dory:v0.44.0",
+      "container_name": "{ServiceName}",
+      "restart": "unless-stopped",
+      "environment": [
+        "DB_TYPE=pglite",
+        "PGLITE_DB_PATH=/app/localdata/pglite",
+        "DORY_LOCAL_FILES_STORAGE_DIR=/app/localdata/local-files",
+        "NEXT_PUBLIC_REQUIRE_EMAIL_VERIFICATION=false",
+        "BETTER_AUTH_URL={RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "TRUSTED_ORIGINS={RootProtocol}://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "BETTER_AUTH_SECRET={Context.authSecret}",
+        "DS_SECRET_KEY={Context.connectionKey}"
+      ],
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "true",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/Dory/icon.png"
+      },
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/app/localdata",
+          "type": "volume"
+        }
+      ],
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Access Dory through Cosmos",
+          "useHost": true,
+          "target": "http://{ServiceName}:3000",
+          "mode": "SERVAPP",
+          "AuthEnabled": true,
+          "BlockCommonBots": true,
+          "SmartShield": {
+            "Enabled": true
+          }
+        }
+      ]
+    }
+  }
+}
