@@ -23,7 +23,7 @@
   "minVersion": "0.22.23",
   "services": {
     "{ServiceName}": {
-      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.49.0",
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-web:1.58.3",
       "container_name": "{ServiceName}",
       "restart": "unless-stopped",
       "environment": [
@@ -50,7 +50,7 @@
       ]
     },
     "{ServiceName}-backend": {
-      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.49.0",
+      "image": "ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.58.3",
       "container_name": "{ServiceName}-backend",
       "hostname": "{ServiceName}-backend",
       "restart": "unless-stopped",
