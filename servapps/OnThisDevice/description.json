@@ -1,0 +1,9 @@
+{
+  "name": "OnThisDevice",
+  "description": "Over 1,200 PDF, image, video, audio, AI and calculator tools that run in your browser.",
+  "longDescription": "<p>OnThisDevice is a set of over 1,200 tools for PDFs, images, video, audio, documents, AI and calculations. Merge and compress PDFs, shrink photos to a size limit, convert video, remove a background, turn speech into text, or redact a screenshot.</p><p>Each tool works in the browser of the device that opens it. Your server only sends the pages and the AI models, so it never receives your files. There is no account and nothing to set up.</p>",
+  "tags": ["productivity", "tools", "pdf", "converter", "image", "video", "privacy"],
+  "repository": "https://github.com/zhom/onthisdevice-docker",
+  "image": "ghcr.io/zhom/onthisdevice",
+  "supported_architectures": ["amd64", "arm64"]
+}
