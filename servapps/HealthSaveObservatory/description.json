@@ -1,0 +1,21 @@
+{
+  "name": "HealthSave Observatory",
+  "description": "See your Apple Health sleep, steps and activity on a dashboard hosted on your own server.",
+  "longDescription": "<p>See sleep, steps and activity from Apple Health and Apple Watch on your own server. Choose what to send from your iPhone. The server and manual sends of the last seven days are free. New users need HealthSave Pro for automatic sync or a full history import. HealthSave Pro is a one-time purchase.</p><p>Use a trusted home network. Enter the fixed private IPv4 address of your Cosmos server during setup so your iPhone can reach it. The dashboard (30661) and sync (30662) use unencrypted HTTP. Never forward these ports to the internet. Android requires HTTPS.</p><p><a href=\"https://apps.apple.com/app/apple-store/id6759843047?pt=127599056&amp;ct=cosmos&amp;mt=8\">Get HealthSave for iPhone</a> · <a href=\"https://healthsave.app/observatory/?utm_source=cosmos\">About Observatory</a></p><p>Includes the dashboard, API, analysis worker and TimescaleDB. Removing the volumes deletes your readings. Observatory uses the Elastic License 2.0. Screenshots show sample data.</p>",
+  "tags": [
+    "health",
+    "apple health",
+    "apple watch",
+    "healthkit",
+    "iphone",
+    "fitness",
+    "sleep",
+    "dashboard"
+  ],
+  "repository": "https://github.com/umutkeltek/healthsave-observatory",
+  "image": "ghcr.io/umutkeltek/healthsave-observatory-web:v1.9.18",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ]
+}
