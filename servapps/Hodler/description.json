@@ -1,0 +1,9 @@
+{
+  "name": "Hodler",
+  "description": "Self-hosted, watch-only Bitcoin portfolio tracker",
+  "longDescription": "<p>Hodler builds one ledger from watch-only Bitcoin wallets (xpub, descriptor or address), exchange history and manual trades, and calculates value, profit and loss, net invested, average cost, yearly performance and the amount you could sell tax-free after your holding period &mdash; on your own server.</p><p>It never asks for a seed phrase or a private key. Point it at your own Esplora or mempool instance so wallet lookups stay on your network. The first account you create becomes the owner; sign-up closes afterwards. An Android app (F-Droid, GitHub) connects to the same server.</p>",
+  "tags": ["bitcoin", "finance", "portfolio", "privacy"],
+  "repository": "https://github.com/upliftedrockband/Hodler",
+  "image": "https://ghcr.io/upliftedrockband/hodler",
+  "supported_architectures": ["amd64", "arm64"]
+}
