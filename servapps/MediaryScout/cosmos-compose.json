@@ -1,0 +1,132 @@
+{
+  "cosmos-installer": {
+    "form": [
+      {
+        "type": "info",
+        "label": "Use a dedicated lowercase DNS hostname with HTTPS on port 443. Leave the original Host header intact. First sign-in requires access to the app container terminal."
+      }
+    ],
+    "post-install": [
+      {
+        "type": "info",
+        "label": "Once {ServiceName} is healthy, open its terminal and run node /app/scripts/reset-password.mjs to generate the first access password. Open the HTTPS route, sign in to Cosmos, then use that password in Mediary Scout. Change it in Settings and connect a drive. Never publish the passwordless LAN port 3000."
+      }
+    ]
+  },
+  "minVersion": "0.22.23",
+  "services": {
+    "{ServiceName}": {
+      "image": "ghcr.io/fancydirty/mediary-scout:v2027.01.01@sha256:d2176065c8c53a07da6b2fda2665bea09baa4557374882e3ba7fdccac0343335",
+      "container_name": "{ServiceName}",
+      "user": "1000:1000",
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "restart": "unless-stopped",
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/MediaryScout/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}",
+        "cosmos-persistent-env": "MEDIA_TRACK_POSTGRES_URL, MEDIA_TRACK_WORKER_SECRET"
+      },
+      "environment": [
+        "HOSTNAME=127.0.0.1",
+        "PORT=3000",
+        "MEDIA_TRACK_PROXY_ORIGIN=https://{Hostnames.{StaticServiceName}.{StaticServiceName}.host}",
+        "MEDIA_TRACK_PROXY_PORT=3301",
+        "MEDIA_TRACK_PROXY_BIND=0.0.0.0",
+        "MEDIA_TRACK_POSTGRES_URL=postgres://mediary:{Passwords.0}@{ServiceName}-postgres:5432/mediary",
+        "MEDIA_TRACK_WORKER_SECRET={Passwords.1}",
+        "MEDIA_TRACK_SEARCH_PROVIDER=tmdb",
+        "MEDIA_TRACK_WORKFLOW_ADAPTER=connector",
+        "MEDIA_TRACK_STORAGE_ADAPTER=115",
+        "MEDIA_TRACK_AGENT_ADAPTER=vercel-ai",
+        "MEDIA_TRACK_DEMO_SEED=0",
+        "MEDIA_TRACK_DATA_DIR=/home/node/data"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-data",
+          "target": "/home/node",
+          "type": "volume"
+        }
+      ],
+      "depends_on": {
+        "{ServiceName}-postgres": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
+        ],
+        "interval": 30,
+        "timeout": 5,
+        "retries": 5,
+        "start_period": 30
+      },
+      "routes": [
+        {
+          "name": "{ServiceName}",
+          "description": "Sign in to Mediary Scout",
+          "useHost": true,
+          "target": "http://{ServiceName}:3301",
+          "mode": "SERVAPP",
+          "authEnabled": true,
+          "blockCommonBots": true,
+          "smartShield": {
+            "enabled": true
+          }
+        }
+      ]
+    },
+    "{ServiceName}-postgres": {
+      "image": "postgres:16-alpine",
+      "container_name": "{ServiceName}-postgres",
+      "restart": "unless-stopped",
+      "labels": {
+        "cosmos-force-network-secured": "true",
+        "cosmos-auto-update": "false",
+        "cosmos-icon": "https://azukaar.github.io/cosmos-servapps-official/servapps/MediaryScout/icon.png",
+        "cosmos-stack": "{ServiceName}",
+        "cosmos-stack-main": "{ServiceName}",
+        "cosmos-persistent-env": "POSTGRES_PASSWORD"
+      },
+      "environment": [
+        "POSTGRES_DB=mediary",
+        "POSTGRES_USER=mediary",
+        "POSTGRES_PASSWORD={Passwords.0}"
+      ],
+      "volumes": [
+        {
+          "source": "{ServiceName}-pgdata",
+          "target": "/var/lib/postgresql/data",
+          "type": "volume"
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "mediary",
+          "-d",
+          "mediary"
+        ],
+        "interval": 5,
+        "timeout": 3,
+        "retries": 12
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Mediary Scout",
+  "description": "Track movies and TV shows, follow new episodes and play videos from connected cloud drives.",
+  "longDescription": "<p>Mediary Scout brings movies and series from multiple cloud drives into one library. Check the episode calendar, see which drive holds each video and pick up where you left off.</p><p>Use a dedicated HTTPS hostname. After installation, set the first access password from the app container’s terminal. Both Cosmos and Mediary require sign-in. The app interface is primarily in Chinese.</p>",
+  "tags": [
+    "media",
+    "movies",
+    "tv",
+    "cloud storage",
+    "watchlist"
+  ],
+  "repository": "https://github.com/fancydirty/mediary-scout",
+  "image": "ghcr.io/fancydirty/mediary-scout:v2027.01.01",
+  "supported_architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "translation": {
+    "cn": {
+      "description": "统一管理网盘里的电影和剧集，追踪更新并接着上次的进度播放。",
+      "longDescription": "<p>巡影 Mediary 将多个网盘的电影和剧集放进同一个片库。您可以查看追更日历、查找每一集所在的网盘，也可以从上次观看的位置继续播放。</p><p>请使用独立的 HTTPS 域名，安装后在应用容器终端设置首次访问密码。访问时需要依次通过 Cosmos 和巡影的身份验证。</p>"
+    }
+  }
+}
