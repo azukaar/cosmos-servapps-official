@@ -31,7 +31,7 @@
     "{ServiceName}": {
       "container_name": "{ServiceName}",
       "hostname": "{ServiceName}",
-      "image": "ghcr.io/frameleaf/frameleaf-server:frameleaf-v1.2.3",
+      "image": "ghcr.io/frameleaf/frameleaf-server:frameleaf-v2.0.1",
       "volumes": [
         {
           "source": "{Context.photoPath}",
@@ -96,7 +96,7 @@
     "{ServiceName}-machine-learning": {
       "container_name": "{ServiceName}-machine-learning",
       "hostname": "{ServiceName}-machine-learning",
-      "image": "ghcr.io/frameleaf/frameleaf-machine-learning:frameleaf-v1.2.3",
+      "image": "ghcr.io/frameleaf/frameleaf-machine-learning:frameleaf-v2.0.1",
       "volumes": [
         {
           "source": "{ServiceName}-model-cache",
@@ -126,7 +126,7 @@
     "{ServiceName}-database": {
       "container_name": "{ServiceName}-database",
       "hostname": "{ServiceName}-database",
-      "image": "ghcr.io/frameleaf/frameleaf-postgres:19beta4-pgvector0.8.7@sha256:7b155ed85302ab66c1022309f1f70f0b79f98f70bd52af8d7d3611a0cbf08cf0",
+      "image": "ghcr.io/frameleaf/frameleaf-postgres:19.0-pgvector0.8.7@sha256:2f2403e2215ffbdec795220b63fd0c8bbbf52f5dc6114e2e2f7ecf651c95fde7",
       "labels": {
         "cosmos-persistent-env": "POSTGRES_PASSWORD, POSTGRES_USER, POSTGRES_DB",
         "cosmos-force-network-secured": "true",
